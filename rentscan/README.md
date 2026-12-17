@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentScan
 
-## Getting Started
+RentScan — учебный проект адаптивного веб-приложения для проверки договоров аренды жилья. Проектирование ведём по принципу desktop-first. Цель — объяснять условия и потенциальные риски перед подписанием. Сейчас на главной странице отображается стартовый шаблон Next.js. Авторизация, история, анализ текста, отчёты и загрузка PDF пока не реализованы.
 
-First, run the development server:
+## Локальный запуск
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Понадобятся Git, Node.js и npm. Для курса рекомендуется Node.js 26. В package.json самого RentScan версия Node.js не задана.
+
+В уже клонированном репозитории откройте PowerShell в technical-literacy/ и выполните команды ниже. Если терминал уже открыт в rentscan/, пропустите первую строку. Команда npm ci пересоздаёт локальные зависимости по package-lock.json.
+
+```powershell
+cd rentscan
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте адрес из терминала, обычно [localhost:3000](http://localhost:3000). Остановить сервер можно сочетанием Ctrl+C. В других оболочках вместо npm.cmd используйте npm.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Для текущей стартовой страницы ключи и переменные окружения не требуются. Параметры Supabase и LLM пока не определены. Не добавляйте секреты в Git или клиентский код.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Проверки и производственная сборка
 
-## Learn More
+Выполняйте из rentscan/. Перед сборкой остановите сервер разработки.
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+npm.cmd run lint
+.\node_modules\.bin\tsc.cmd --noEmit --incremental false
+npm.cmd run build
+npm.cmd run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Последняя команда запускает готовую сборку. Для загрузки текущих шрифтов Geist и Geist Mono при сборке нужен доступ к Google Fonts. При проблемах с Tailwind проверьте рабочую папку и [описание настройки Turbopack](docs/specs/fix-turbopack-root.md). Скриптов для модульных и браузерных тестов в RentScan пока нет.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Стек и структура
 
-## Deploy on Vercel
+Next.js 16.5.3 (App Router, Turbopack), React 19.3.1, TypeScript 5, Tailwind CSS 4.3.3 и ESLint 10. В родительской папке находится отдельное приложение со своими командами.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Путь | Назначение |
+| --- | --- |
+| app/page.tsx | Стартовая страница |
+| app/layout.tsx, app/globals.css | Общий макет и стили |
+| public/ | Статические файлы |
+| docs/specs/ | Планы и результаты проверок |
+| next.config.ts | Настройки Next.js и Turbopack |
+| package.json, package-lock.json | Команды, зависимости и зафиксированные версии |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Границы MVP и документация
+
+Сначала планируется анализ введённого текста, затем текстовых PDF. Используем только синтетические договоры без персональных данных. OCR, камера, платежи, письма, публичные ссылки, автоматическая правка договоров и сложная аналитика исключены. RentScan не заменяет юридическую консультацию и не гарантирует обнаружение всех рисков.
+
+- [Требования](PRODUCT.md) и [дизайн](DESIGN.md)
+- [Статус и проверки](PROGRESS.md) и [решения](DECISIONS.md)
+- [Инструкции Codex, технические правила и команды](AGENTS.md)
