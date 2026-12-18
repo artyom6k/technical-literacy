@@ -12,8 +12,8 @@ export default function StartCheckCard() {
       </div>
       <h2 id="start-title">Подготовьте фрагмент договора</h2>
       <p>Введите текст пункта договора без персональных данных.</p>
-      <Link className="start-link" href="/checks/new">Создать черновик</Link>
-      <small>Черновик не сохранится после обновления страницы.</small>
+      <Link className="start-link" href="/auth">Начать проверку</Link>
+      <small>Для работы с проверками потребуется вход в аккаунт.</small>
     </section>
   );
 }

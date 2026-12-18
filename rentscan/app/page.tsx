@@ -11,7 +11,7 @@ export default function Home() {
         <h1>Поймите условия аренды<br /> до подписания</h1>
         <p className="home-description">
           После входа в RentScan вы сможете получать объяснения пунктов договора простым языком.
-          Пока доступен редактор черновика.
+          Вход пока в разработке.
         </p>
         <StartCheckCard />
         <HowItWorks />

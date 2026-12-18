@@ -1,6 +1,24 @@
 @import "tailwindcss";
 
 :root {
+  --size-4: 4px;
+  --size-8: 8px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-24: 24px;
+  --size-32: 32px;
+  --size-64: 64px;
+  --size-132: 132px;
+  --auth-width: 480px;
+  --auth-heading: var(--size-32);
+  --auth-padding: var(--size-32);
+  --control-height: 52px;
+  --eye-target: 44px;
+  --eye-size: 20px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
   --text-primary: #18181b;
   --text-secondary: #71717a;
   --text-inverse: #fff;
@@ -186,5 +204,86 @@ body { font-family: var(--font-roboto), sans-serif; }
     & .start-link { width: 100%; }
     & ol { grid-template-columns: 1fr; }
     & li p { margin-top: 4px; }
+  }
+}
+
+.site nav { display: flex; gap: var(--size-32); align-items: center; }
+.site .account-link { color: var(--action-primary); font-weight: 600; }
+.site .account-link:hover { color: var(--action-pressed); text-decoration: underline; }
+
+.auth-page {
+  & main {
+    width: min(var(--auth-width), 100% - var(--size-32));
+    margin: auto;
+    padding-block: var(--size-24);
+    text-align: center;
+  }
+  & .auth-card {
+    padding: var(--auth-padding);
+    border-radius: var(--radius-card);
+    background: var(--bg-surface);
+  }
+  & h1 { font-size: var(--auth-heading); line-height: 1.3; font-weight: 700; }
+  & .auth-description { margin: var(--size-8) 0 var(--size-24); color: var(--text-secondary); }
+  & label {
+    display: block;
+    text-align: left;
+    font-size: var(--size-14);
+    font-weight: 600;
+    margin-bottom: var(--size-8);
+  }
+  & label[for="password"] { margin-top: var(--size-16); }
+  & input, & .auth-submit {
+    width: 100%;
+    min-height: var(--control-height);
+    padding: var(--size-12) var(--size-16);
+    border-radius: var(--radius-control);
+  }
+  & input { display: block; border: var(--border-width) solid var(--field-border); }
+  & input::placeholder { color: var(--text-secondary); }
+  & input:hover { border-color: var(--action-primary); }
+  & input[aria-invalid="true"] { border-color: var(--field-error); }
+  & [role="alert"]:not(:empty) { text-align: left; color: var(--field-error); font-size: var(--size-14); margin-top: var(--size-4); }
+  & .password-field { position: relative; }
+  & #password { padding-right: var(--control-height); }
+  & button { color: var(--action-primary); font-weight: 600; cursor: pointer; }
+  & .reveal {
+    position: absolute;
+    inset: var(--size-4) var(--size-4) var(--size-4) auto;
+    width: var(--eye-target);
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-control);
+    color: var(--text-secondary);
+  }
+  & .reveal svg { width: var(--eye-size); height: var(--eye-size); }
+  & .reveal:hover { background: var(--bg-accent); color: var(--action-primary); }
+  & .auth-submit { margin-top: var(--size-16); color: var(--text-inverse); background: var(--action-primary); }
+  & .auth-submit:is(:hover, :active) { background: var(--action-pressed); }
+  & :is(button,input):focus-visible { outline: var(--focus-width) solid var(--action-primary); outline-offset: var(--focus-offset); }
+  & :is(button,input):disabled { cursor: not-allowed; background: var(--action-disabled); color: var(--text-primary); }
+  & [role="status"]:not(:empty) { margin-top: var(--size-12); font-size: var(--size-14); }
+  & .mode-switch {
+    margin-top: var(--size-24);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--size-8);
+    font-size: var(--size-14);
+    line-height: var(--size-24);
+    color: var(--text-secondary);
+  }
+  & .mode-switch button:hover { color: var(--action-pressed); text-decoration: underline; }
+  & #auth-notice { margin-top: var(--size-24); font-size: var(--size-12); line-height: var(--size-16); }
+}
+
+@media (max-width: 700px) {
+  .site nav { gap: var(--size-12); }
+  .auth-page {
+    --auth-heading: var(--size-24);
+    --auth-padding: var(--size-16);
+    & header .shell { min-height: var(--size-64); }
+    & header img { width: var(--size-132); }
+    & .account-link { font-size: var(--size-14); }
   }
 }
