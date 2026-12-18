@@ -24,12 +24,12 @@ npm.cmd run dev
 
 ```powershell
 npm.cmd run lint
-.\node_modules\.bin\tsc.cmd --noEmit --incremental false
+npm.cmd run typecheck
 npm.cmd run build
 npm.cmd run start
 ```
 
-Последняя команда запускает готовую сборку. Для загрузки текущих шрифтов Geist и Geist Mono при сборке нужен доступ к Google Fonts. При проблемах с Tailwind проверьте рабочую папку и [описание настройки Turbopack](docs/specs/fix-turbopack-root.md). Скриптов для модульных и браузерных тестов в RentScan пока нет.
+Команда typecheck сначала генерирует типы маршрутов Next.js, включая LayoutProps, затем запускает TypeScript. Последняя команда запускает готовую сборку. В GitHub Actions задача rentscan выполняет установку, lint, typecheck и build из rentscan/. Корневая задача verify проверяет учебное приложение отдельно. Для загрузки текущих шрифтов Geist и Geist Mono при сборке нужен доступ к Google Fonts. При проблемах с Tailwind проверьте рабочую папку и [описание настройки Turbopack](docs/specs/fix-turbopack-root.md). Скриптов для модульных и браузерных тестов в RentScan пока нет.
 
 ## Стек и структура
 
