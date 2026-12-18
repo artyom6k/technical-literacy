@@ -1,20 +1,15 @@
-import Image from "next/image";
 import CheckDraft from "@/components/checks/check-draft";
+import SiteHeader from "@/components/layout/site-header";
+import SiteFooter from "@/components/layout/site-footer";
 
 export const metadata = { title: "Новая проверка — RentScan" };
 
 export default function NewCheckPage() {
   return (
-    <div className="draft-page">
-      <header>
-        <div className="shell">
-          <Image src="/logo.svg" alt="RentScan" width={160} height={52} unoptimized />
-        </div>
-      </header>
+    <div className="site draft-page">
+      <SiteHeader />
       <main><CheckDraft /></main>
-      <footer>
-        <div className="shell"><strong>RentScan</strong><span>ИИ — помощник, а не юрист.</span></div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
